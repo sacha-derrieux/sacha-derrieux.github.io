@@ -1,0 +1,15 @@
+/* ==========================================================
+   separateurs.css : séparateurs graphiques entre sections
+   Utilisation : <hr class="separateur">
+   ========================================================== */
+
+.separateur {
+    height: 7px;
+    margin: var(--espace-xl) 0;
+    border: none;
+    /* Deux fins filets superposés, façon bande réfléchissante */
+    background:
+            linear-gradient(90deg, transparent, var(--couleur-dore) 15%, var(--couleur-dore) 85%, transparent) top / 100% 1px no-repeat,
+            linear-gradient(90deg, transparent, var(--couleur-dore) 15%, var(--couleur-dore) 85%, transparent) bottom / 100% 1px no-repeat;
+    opacity: 0.55;
+}

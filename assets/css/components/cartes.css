@@ -1,0 +1,46 @@
+/* ---------- Badge d'état (Obtenu, En cours…) ---------- */
+.statut {
+    display: inline-block;
+    margin-bottom: var(--espace-m);
+    padding: 0.2rem 0.7rem;
+    font-family: var(--police-titres);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--couleur-bordure);
+    color: var(--couleur-texte-doux);
+}
+
+/* Diplôme obtenu : doré */
+.statut--obtenu {
+    color: var(--couleur-dore);
+    border-color: var(--couleur-dore);
+}
+
+/* Formation en cours : rouge */
+.statut--encours {
+    color: var(--couleur-rouge-vif);
+    border-color: var(--couleur-rouge);
+}
+
+/* ---------- Image en haut d'une carte (facultative) ---------- */
+
+/* Carte avec image : pas de marge intérieure en haut */
+.carte--image {
+    padding-top: 0;
+}
+
+.carte__image {
+    /* Plus de marge négative en haut : seulement à gauche et à droite */
+    margin: 0 calc(-1 * var(--espace-l)) var(--espace-l);
+    height: 120px;
+    overflow: hidden;
+    background-color: var(--couleur-surface-haute);
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+/* Léger zoom au survol de la carte */
+.carte:hover .carte__image img {
+    transform: scale(1.05);
+    filter: saturate(1) brightness(1);
+}

@@ -1,0 +1,175 @@
+/* ==========================================================
+   formations.css : styles propres à la page Formations
+   ========================================================== */
+
+/* En-tête de section (même principe que la page Savoir-faire) */
+.rubrique__entete {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espace-m);
+    margin-bottom: var(--espace-l);
+}
+
+.rubrique__lettre {
+    font-family: var(--police-titres);
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: var(--couleur-dore);
+}
+
+.rubrique__entete h2 {
+    margin: 0;
+}
+
+.rubrique__intro {
+    max-width: 65ch;
+    color: var(--couleur-texte-doux);
+}
+
+/* ---------- Grande carte BUT Informatique ---------- */
+.formation {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espace-l) var(--espace-xl);
+    padding: var(--espace-l);
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-left: 4px solid var(--couleur-rouge);
+}
+
+/* L'en-tête et la présentation occupent toute la largeur */
+.formation__entete,
+.formation__presentation {
+    grid-column: 1 / -1;
+}
+
+.formation__entete h3 {
+    margin-bottom: var(--espace-s);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+}
+
+.formation__lieu {
+    margin: 0;
+    font-family: var(--police-titres);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--couleur-texte-doux);
+}
+
+.formation__presentation p {
+    max-width: 70ch;
+    margin: 0;
+    color: var(--couleur-gris-clair);
+}
+
+.formation__bloc h4 {
+    margin: 0 0 var(--espace-m);
+    font-family: var(--police-titres);
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--couleur-dore);
+}
+
+.formation__bloc ul {
+    margin: 0;
+    color: var(--couleur-gris-clair);
+}
+
+/* Informations du diplôme : liste « libellé / valeur » */
+.infos {
+    margin: 0;
+}
+
+.infos div {
+    display: flex;
+    gap: var(--espace-m);
+    padding: var(--espace-s) 0;
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.infos dt {
+    min-width: 8rem;
+    color: var(--couleur-texte-doux);
+}
+
+.infos dd {
+    margin: 0;
+    color: var(--couleur-gris-clair);
+}
+
+/* ---------- Cartes de secourisme : détails ---------- */
+.carte__date {
+    margin: 0 0 var(--espace-s);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    color: var(--couleur-texte-doux);
+}
+
+.carte__sous-titre {
+    margin: var(--espace-m) 0 var(--espace-s);
+    font-family: var(--police-titres);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--couleur-dore);
+}
+
+.carte ul {
+    margin: 0;
+    color: var(--couleur-texte-doux);
+}
+
+/* ---------- Apparition douce au défilement ---------- */
+@supports (animation-timeline: view()) {
+    .rubrique {
+        animation: apparition linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+    }
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Bannière de la carte BUT (facultative) ---------- */
+.formation__banniere {
+    grid-column: 1 / -1;
+    margin: calc(-1 * var(--espace-l)) calc(-1 * var(--espace-l)) 0;
+    height: 140px;
+    overflow: hidden;
+    background-color: var(--couleur-surface-haute);
+}
+
+.formation__banniere img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85) brightness(0.9);
+}
+
+/* Espace entre deux cartes de formation empilées */
+.formation + .formation {
+    margin-top: var(--espace-l);
+}
+
+/* ---------- Tablette et mobile ---------- */
+@media (max-width: 768px) {
+    .formation {
+        grid-template-columns: 1fr;
+    }
+
+    .infos div {
+        flex-direction: column;
+        gap: 0;
+    }
+}

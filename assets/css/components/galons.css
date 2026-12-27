@@ -1,0 +1,94 @@
+/* ==========================================================
+   galons.css : niveaux de maîtrise (chevrons façon grade)
+   Utilisation :
+   <span class="galon galon--2" role="img" aria-label="Niveau 2 sur 4">
+       <i></i><i></i><i></i><i></i>
+   </span>
+   Pour changer un niveau : modifier UNIQUEMENT le chiffre
+   de la classe (galon--0 à galon--4).
+   ========================================================== */
+
+.galon {
+    display: inline-flex;
+    gap: 4px;
+}
+
+/* Chaque chevron est une forme découpée */
+.galon i {
+    display: block;
+    width: 20px;
+    height: 24px;
+    background-color: var(--couleur-bordure);     /* chevron vide */
+    clip-path: polygon(0 0, 60% 0, 100% 50%, 60% 100%, 0 100%, 40% 50%);
+    transition: background-color 0.3s ease;
+}
+
+/* Chevrons remplis selon le niveau */
+.galon--1 i:nth-child(-n+1),
+.galon--2 i:nth-child(-n+2),
+.galon--3 i:nth-child(-n+3),
+.galon--4 i:nth-child(-n+4) {
+    background-color: var(--couleur-rouge);
+}
+
+/* Ligne « nom + galon + libellé » utilisée dans la page */
+.niveau {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-m);
+    padding: var(--espace-m);
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-left: 3px solid var(--couleur-rouge);
+}
+
+.niveau__nom {
+    flex: 1;
+    font-family: var(--police-titres);
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.niveau__libelle {
+    min-width: 7.5rem;
+    font-size: 0.85rem;
+    color: var(--couleur-texte-doux);
+    text-align: right;
+}
+
+/* Légende des niveaux */
+.legende {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-m) var(--espace-l);
+    margin: 0 0 var(--espace-l);
+    padding: 0;
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--couleur-texte-doux);
+}
+
+.legende li {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-s);
+}
+
+/* Petits chevrons dans la légende */
+.legende .galon i {
+    width: 12px;
+    height: 15px;
+}
+
+@media (max-width: 480px) {
+    .niveau {
+        flex-wrap: wrap;
+    }
+    .niveau__nom {
+        flex-basis: 100%;
+    }
+    .niveau__libelle {
+        text-align: left;
+    }
+}

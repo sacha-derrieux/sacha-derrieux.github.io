@@ -1,0 +1,38 @@
+/* ==========================================================
+   01-variables.css : couleurs, polices, espacements
+   Pour changer l'identité du site, on modifie UNIQUEMENT ce fichier.
+   ========================================================== */
+
+:root {
+    /* --- Fonds --- */
+    --couleur-fond:           #0D0D0F;  /* noir profond */
+    --couleur-surface:        #17171B;  /* charbon */
+    --couleur-surface-haute:  #24242A;  /* anthracite */
+
+    /* --- Gris --- */
+    --couleur-bordure:        #3A3A42;  /* gris acier */
+    --couleur-texte-doux:     #9A9AA3;  /* gris moyen */
+    --couleur-gris-clair:     #E4E4E8;
+
+    /* --- Texte --- */
+    --couleur-texte:          #F7F7F8;  /* blanc cassé */
+
+    /* --- Accents --- */
+    --couleur-rouge:          #C8102E;  /* rouge sapeur-pompier */
+    --couleur-rouge-vif:      #E5283F;  /* survol */
+    --couleur-rouge-sombre:   #8E0B20;
+    --couleur-dore:           #C9A24B;
+
+    /* --- Polices (les vraies polices seront ajoutées en Phase 3) --- */
+    --police-titres: "Oswald", "Arial Narrow", sans-serif;
+    --police-texte:  "Inter", Arial, sans-serif;
+
+    /* --- Espacements --- */
+    --espace-s:  0.5rem;
+    --espace-m:  1rem;
+    --espace-l:  2rem;
+    --espace-xl: 4rem;
+
+    /* --- Largeur maximale du contenu --- */
+    --largeur-max: 1100px;
+}

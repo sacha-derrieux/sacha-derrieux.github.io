@@ -1,0 +1,44 @@
+/* ==========================================================
+   boutons.css : bouton principal (rouge) et secondaire (contour)
+   Utilisation : <a class="bouton bouton--principal" href="...">
+   ========================================================== */
+
+.bouton {
+    display: inline-block;
+    padding: 0.8rem 1.8rem;
+    font-family: var(--police-titres);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid var(--couleur-rouge);
+    transition: background-color 0.2s ease, color 0.2s ease,
+    border-color 0.2s ease, transform 0.2s ease;
+}
+
+.bouton:hover {
+    transform: translateY(-2px);
+}
+
+/* Principal : plein rouge */
+.bouton--principal {
+    background-color: var(--couleur-rouge);
+    color: var(--couleur-texte);
+}
+
+.bouton--principal:hover {
+    background-color: var(--couleur-rouge-vif);
+    border-color: var(--couleur-rouge-vif);
+    color: var(--couleur-texte);
+}
+
+/* Secondaire : contour seulement */
+.bouton--secondaire {
+    background-color: transparent;
+    color: var(--couleur-texte);
+}
+
+.bouton--secondaire:hover {
+    background-color: var(--couleur-rouge);
+    color: var(--couleur-texte);
+}

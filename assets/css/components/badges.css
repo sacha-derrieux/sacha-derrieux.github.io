@@ -1,0 +1,26 @@
+/* ==========================================================
+   badges.css : étiquettes de technologies
+   Utilisation :
+   <ul class="badges">
+       <li class="badge">Java</li>
+       <li class="badge">JavaFX</li>
+   </ul>
+   ========================================================== */
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-s);
+    margin: 0 0 var(--espace-m);
+    padding: 0;
+    list-style: none;
+}
+
+.badge {
+    padding: 0.2rem 0.7rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    color: var(--couleur-gris-clair);
+    background-color: var(--couleur-surface-haute);
+    border: 1px solid var(--couleur-bordure);
+}

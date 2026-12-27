@@ -1,0 +1,118 @@
+/* ==========================================================
+   competences.css : styles propres à la page Savoir-faire
+   ========================================================== */
+
+/* En-tête de chaque section : numéro doré + titre */
+.rubrique__entete {
+    display: flex;
+    align-items: baseline;
+    gap: var(--espace-m);
+    margin-bottom: var(--espace-l);
+}
+
+.rubrique__lettre {
+    font-family: var(--police-titres);
+    font-size: 1.1rem;
+    letter-spacing: 0.2em;
+    color: var(--couleur-dore);
+}
+
+.rubrique__entete h2 {
+    margin: 0;
+}
+
+.rubrique__intro {
+    max-width: 65ch;
+    color: var(--couleur-texte-doux);
+}
+
+/* Grille des lignes « langage + galon » */
+.grille-niveaux {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: var(--espace-m);
+}
+
+/* ---------- Outils : tuiles avec logo ---------- */
+.grille-outils {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: var(--espace-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.outil {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-m);
+    padding: var(--espace-l) var(--espace-m);
+    text-align: center;
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.outil:hover {
+    transform: translateY(-4px);
+    border-color: var(--couleur-dore);
+}
+
+/* Les logos SVG sont noirs par défaut : on les passe en clair */
+.outil__logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    filter: invert(1);
+    opacity: 0.85;
+    transition: opacity 0.25s ease;
+}
+
+.outil:hover .outil__logo {
+    opacity: 1;
+}
+
+.outil__nom {
+    font-family: var(--police-titres);
+    font-size: 0.95rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+/* ---------- Savoir-être : numéro dans les cartes ---------- */
+.carte__numero {
+    display: block;
+    margin-bottom: var(--espace-s);
+    font-family: var(--police-titres);
+    font-size: 0.9rem;
+    letter-spacing: 0.2em;
+    color: var(--couleur-dore);
+}
+
+/* ---------- Apparition douce au défilement ---------- */
+@supports (animation-timeline: view()) {
+    .rubrique {
+        animation: apparition linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+    }
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 480px) {
+    .grille-niveaux {
+        grid-template-columns: 1fr;
+    }
+}

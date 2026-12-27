@@ -1,0 +1,44 @@
+/* ==========================================================
+   03-layout.css : squelette de la page (header, main, footer)
+   ========================================================== */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--espace-m) var(--espace-l);
+    background-color: var(--couleur-surface);
+    border-bottom: 1px solid var(--couleur-bordure);
+}
+
+.site-header__logo {
+    font-family: var(--police-titres);
+    font-size: 1.5rem;
+    color: var(--couleur-texte);
+    text-decoration: none;
+}
+
+.contenu {
+    max-width: var(--largeur-max);
+    margin: 0 auto;
+    padding: var(--espace-l);
+}
+
+.site-footer {
+    padding: var(--espace-l);
+    background-color: var(--couleur-surface);
+    border-top: 1px solid var(--couleur-bordure);
+    text-align: center;
+    color: var(--couleur-texte-doux);
+}
+
+.site-footer__liens {
+    display: flex;
+    justify-content: center;
+    gap: var(--espace-m);
+    list-style: none;
+    padding: 0;
+}

@@ -1,0 +1,246 @@
+/* ==========================================================
+   profil.css : styles propres à la page Profil (index.html)
+   ========================================================== */
+
+/* ---------- Croix de Malte en filigrane ----------
+   Dessinée en SVG intégré, à très faible opacité.
+   Elle est posée derrière le contenu, dans un coin. */
+.contenu {
+    position: relative;
+}
+
+.contenu::before {
+    content: "";
+    position: absolute;
+    top: 1rem;
+    right: -2rem;
+    width: 420px;
+    height: 420px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23C8102E' d='M50 50 L38 6 L50 14 L62 6 Z M50 50 L94 38 L86 50 L94 62 Z M50 50 L62 94 L50 86 L38 94 Z M50 50 L6 62 L14 50 L6 38 Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+    opacity: 0.05;
+    pointer-events: none;   /* ne bloque pas les clics */
+    z-index: -1;
+}
+
+/* ---------- 1. Introduction ---------- */
+.intro {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: var(--espace-xl);
+    align-items: center;
+}
+
+/* Photo : cadre avec angle décalé rouge */
+.intro__photo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    background-color: var(--couleur-surface-haute);   /* visible si la photo manque */
+    border: 1px solid var(--couleur-bordure);
+}
+
+.intro__photo::after {
+    content: "";
+    position: absolute;
+    inset: 14px -14px -14px 14px;     /* décalage vers le bas et la droite */
+    border: 2px solid var(--couleur-rouge);
+    z-index: -1;
+}
+
+.intro__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.intro__etiquette {
+    margin: 0;
+    font-family: var(--police-titres);
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--couleur-dore);
+}
+
+.intro__statut {
+    margin: 0 0 var(--espace-m);
+    font-family: var(--police-titres);
+    font-size: 1.1rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--couleur-texte-doux);
+}
+
+/* Filet rouge sous le statut */
+.intro__statut::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    margin-top: var(--espace-m);
+    background-color: var(--couleur-rouge);
+}
+
+.intro__accroche {
+    max-width: 55ch;
+    font-size: 1.15rem;
+    color: var(--couleur-gris-clair);
+}
+
+.intro__boutons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-m);
+    margin-top: var(--espace-l);
+}
+
+/* ---------- 2. À propos + QR code ---------- */
+.apropos {
+    display: grid;
+    grid-template-columns: 1fr 240px;
+    gap: var(--espace-xl);
+    align-items: start;
+}
+
+.apropos__texte p {
+    max-width: 65ch;
+    color: var(--couleur-gris-clair);
+}
+
+/* Encadré QR code */
+.qr {
+    padding: var(--espace-l);
+    text-align: center;
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-top: 3px solid var(--couleur-dore);
+}
+
+.qr__titre {
+    margin-bottom: var(--espace-m);
+    color: var(--couleur-dore);
+}
+
+.qr__cadre,
+.qr__image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto var(--espace-m);
+}
+
+.qr__cadre {
+    border: 2px dashed var(--couleur-bordure);
+    color: var(--couleur-texte-doux);
+    font-size: 0.9rem;
+}
+
+/* Le QR code a un fond blanc : indispensable pour être lu */
+.qr__image {
+    padding: 8px;
+    background-color: #FFFFFF;
+}
+
+.qr__legende {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--couleur-texte-doux);
+}
+
+/* ---------- 3. Formation actuelle ---------- */
+.actuel {
+    text-align: center;
+}
+
+.actuel__formation {
+    font-family: var(--police-titres);
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.actuel__formation span {
+    color: var(--couleur-texte-doux);
+}
+
+.actuel__liens {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--espace-m);
+    margin-top: var(--espace-l);
+}
+
+/* ---------- Apparition douce au défilement (CSS pur) ----------
+   Chaque section apparaît quand elle entre dans l'écran.
+   Si le navigateur ne gère pas animation-timeline,
+   le bloc reste simplement visible : rien n'est cassé. */
+@supports (animation-timeline: view()) {
+    .apropos,
+    .actuel {
+        animation: apparition linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 40%;
+    }
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- Tablette et mobile ---------- */
+@media (max-width: 768px) {
+
+    .intro,
+    .apropos {
+        grid-template-columns: 1fr;
+        gap: var(--espace-l);
+    }
+
+    /* Photo plus petite et centrée */
+    .intro__photo {
+        max-width: 240px;
+        margin: 0 auto var(--espace-m);
+    }
+
+    .intro__texte {
+        text-align: center;
+    }
+
+    .intro__statut::after {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .intro__accroche {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .intro__boutons {
+        justify-content: center;
+    }
+
+    .qr {
+        max-width: 280px;
+        margin: 0 auto;
+    }
+
+    /* La croix de Malte est trop grande sur mobile */
+    .contenu::before {
+        width: 240px;
+        height: 240px;
+        right: -3rem;
+    }
+}

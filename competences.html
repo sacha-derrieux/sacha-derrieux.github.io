@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Savoir-faire | Sacha Derrieux</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/competences.css">
+</head>
+<body>
+
+<!-- ============ EN-TÊTE (identique sur toutes les pages) ============ -->
+<header class="site-header">
+    <a class="site-header__logo" href="index.html">PN</a>
+
+    <nav class="navigation" aria-label="Navigation principale">
+        <input type="checkbox" id="menu-case" class="navigation__case">
+        <label for="menu-case" class="navigation__burger">Menu</label>
+
+        <ul class="navigation__liste">
+            <li><a class="navigation__lien" href="index.html">Profil</a></li>
+            <li><a class="navigation__lien" href="formations.html">Formations</a></li>
+            <li><a class="navigation__lien" href="projets.html">Projets</a></li>
+            <li><a class="navigation__lien" href="competences.html" aria-current="page">Savoir-faire</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ============ CONTENU PROPRE À LA PAGE ============ -->
+<main class="contenu">
+
+    <h1>Mes savoir-faire</h1>
+
+    <!-- ==================== A. LANGAGES ==================== -->
+    <section class="rubrique">
+        <div class="rubrique__entete">
+            <span class="rubrique__lettre">A.</span>
+            <h2>Langages et technologies</h2>
+        </div>
+
+        <!-- Légende : explique les galons aux visiteurs -->
+        <ul class="legende" aria-label="Légende des niveaux">
+            <li><span class="galon galon--1"><i></i><i></i><i></i><i></i></span> Notions</li>
+            <li><span class="galon galon--2"><i></i><i></i><i></i><i></i></span> Intermédiaire</li>
+            <li><span class="galon galon--3"><i></i><i></i><i></i><i></i></span> Avancé</li>
+            <li><span class="galon galon--4"><i></i><i></i><i></i><i></i></span> Maîtrise</li>
+        </ul>
+
+        <div class="grille-niveaux">
+
+            <!-- ===== MODÈLE D'UNE LIGNE (à copier / coller pour ajouter un langage) =====
+                 1. Changez le nom
+                 2. Changez le chiffre de galon--0 (0 à 4)
+                 3. Changez le libellé (Notions, Intermédiaire, Avancé, Maîtrise)
+                 4. Mettez à jour aria-label
+            ================================================================ -->
+            <div class="niveau">
+                <span class="niveau__nom">Java</span>
+                <span class="galon galon--3" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Avancé</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">HTML</span>
+                <span class="galon galon--3" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Avancé</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">PHP</span>
+                <span class="galon galon--2" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Intermédiaire</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">CSS</span>
+                <span class="galon galon--2" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Intermédiaire</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">SQL</span>
+                <span class="galon galon--3" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Avancé</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">Python</span>
+                <span class="galon galon--2" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Intermédiaire</span>
+            </div>
+
+        </div>
+    </section>
+
+    <hr class="separateur">
+
+    <!-- ==================== B. OUTILS ==================== -->
+    <section class="rubrique">
+        <div class="rubrique__entete">
+            <span class="rubrique__lettre">B.</span>
+            <h2>Outils et environnements</h2>
+        </div>
+
+        <ul class="grille-outils">
+
+            <!-- ===== MODÈLE D'UNE TUILE (à copier / coller pour ajouter un outil) =====
+                 Placez le logo SVG dans assets/img/logos/ puis adaptez src et le nom.
+            ======================================================================== -->
+            <li class="outil">
+                <img class="outil__logo" src="assets/img/logos/intelliji.svg" alt="" width="48" height="48">
+                <span class="outil__nom">IntelliJ IDEA</span>
+            </li>
+            <li class="outil">
+                <img class="outil__logo" src="assets/img/logos/vscodium.svg" alt="" width="48" height="48">
+                <span class="outil__nom">VSCodium</span>
+            </li>
+            <li class="outil">
+                <img class="outil__logo" src="assets/img/logos/dbeaver.svg" alt="" width="48" height="48">
+                <span class="outil__nom">DBeaver</span>
+            </li>
+            <li class="outil">
+                <img class="outil__logo" src="assets/img/logos/gitlab.svg" alt="" width="48" height="48">
+                <span class="outil__nom">GitLab</span>
+            </li>
+            <li class="outil">
+                <img class="outil__logo" src="assets/img/logos/googlesheets.svg" alt="" width="48" height="48">
+                <span class="outil__nom">Google Sheets</span>
+            </li>
+            <li class="outil">
+                <img class="outil__logo" src="assets/img/logos/canva-svg-logo-bo8W707983.webp" alt="" width="48" height="48">
+                <span class="outil__nom">Canva</span>
+            </li>
+
+        </ul>
+    </section>
+
+    <hr class="separateur">
+
+    <!-- ==================== C. SAVOIR-ÊTRE ==================== -->
+    <section class="rubrique">
+        <div class="rubrique__entete">
+            <span class="rubrique__lettre">C.</span>
+            <h2>Savoir-être</h2>
+        </div>
+
+        <div class="grille-cartes">
+
+            <!-- ===== MODÈLE D'UNE CARTE (à copier / coller) =====
+                 Le texte est facultatif : un exemple concret rend la qualité crédible.
+            ================================================== -->
+            <article class="carte">
+                <span class="carte__numero">01</span>
+                <h3 class="carte__titre">Esprit d'équipe</h3>
+                <p class="carte__texte">Mon expérience en tant que sauveteur m'a appris à travailler en équipe, à communiquer efficacement et à coordonner mes actions avec les autres membres du poste de secours afin d'assurer la sécurité des baigneurs et d'intervenir efficacement lorsque la situation l'exige.</p>
+            </article>
+
+            <article class="carte">
+                <span class="carte__numero">02</span>
+                <h3 class="carte__titre">Rigueur</h3>
+                <p class="carte__texte">Mon parcours en BUT Informatique et ma formation au BNSSA m'ont appris à faire preuve de rigueur dans mon travail. Que ce soit dans la réalisation de projets informatiques ou dans la surveillance des baignades, je veille à respecter les consignes, les procédures et à accomplir chaque tâche avec sérieux et précision.</p>
+            </article>
+
+            <article class="carte">
+                <span class="carte__numero">03</span>
+                <h3 class="carte__titre">Autonomie</h3>
+                <p class="carte__texte">Mes études en BUT Informatique m'ont appris à travailler de manière autonome, notamment lors de projets nécessitant de rechercher des solutions, d'organiser mon travail et de surmonter des difficultés techniques. Je sais prendre des initiatives tout en sachant solliciter de l'aide lorsque cela est nécessaire.</p>
+            </article>
+
+            <article class="carte">
+                <span class="carte__numero">04</span>
+                <h3 class="carte__titre">Sens des responsabilités</h3>
+                <p class="carte__texte">Mes expériences en tant que sauveteur et Scrum Master m'ont appris à prendre mes responsabilités. En surveillance, je veille à la sécurité des baigneurs et au respect des consignes. Dans le cadre d'un projet informatique, je m'assure du bon déroulement du travail d'équipe, de la coordination des tâches et du respect des objectifs fixés.</p>
+            </article>
+
+            <article class="carte">
+                <span class="carte__numero">05</span>
+                <h3 class="carte__titre">Adaptabilité</h3>
+                <p class="carte__texte">Mes expériences en tant que sauveteur m'ont appris à m'adapter rapidement aux situations rencontrées, notamment lors d'interventions où chaque situation demande une réaction appropriée. De la même manière, les projets de groupe en informatique m'ont appris à m'adapter aux méthodes de travail, aux idées et aux compétences de chacun pour atteindre un objectif commun.</p>
+            </article>
+
+            <article class="carte">
+                <span class="carte__numero">06</span>
+                <h3 class="carte__titre">Organisation</h3>
+                <p class="carte__texte">Mon BUT Informatique m'a appris à organiser mon travail, à gérer les priorités et à respecter les délais, notamment lors de projets universitaires. Mon expérience en tant que Scrum Master m'a également permis de développer mes capacités d'organisation en planifiant les tâches, en suivant leur avancement et en veillant à la bonne répartition du travail au sein de l'équipe.</p>
+            </article>
+
+        </div>
+    </section>
+
+    <hr class="separateur">
+
+    <!-- ==================== D. LANGUES ==================== -->
+    <section class="rubrique">
+        <div class="rubrique__entete">
+            <span class="rubrique__lettre">D.</span>
+            <h2>Langues</h2>
+        </div>
+
+        <!-- Légende propre aux langues -->
+        <ul class="legende" aria-label="Légende des niveaux de langue">
+            <li><span class="galon galon--1"><i></i><i></i><i></i><i></i></span> Notions</li>
+            <li><span class="galon galon--2"><i></i><i></i><i></i><i></i></span> Intermédiaire</li>
+            <li><span class="galon galon--3"><i></i><i></i><i></i><i></i></span> Courant</li>
+            <li><span class="galon galon--4"><i></i><i></i><i></i><i></i></span> Langue maternelle</li>
+        </ul>
+
+        <div class="grille-niveaux">
+
+            <div class="niveau">
+                <span class="niveau__nom">Anglais</span>
+                <span class="galon galon--2" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Intermédiaire</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">Espagnol</span>
+                <span class="galon galon--3" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Courant</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">Français</span>
+                <span class="galon galon--4" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Langue maternelle</span>
+            </div>
+
+            <div class="niveau">
+                <span class="niveau__nom">Occitan</span>
+                <span class="galon galon--3" role="img" aria-label="Niveau à compléter">
+                    <i></i><i></i><i></i><i></i>
+                </span>
+                <span class="niveau__libelle">Courant</span>
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<!-- ============ PIED DE PAGE (identique sur toutes les pages) ============ -->
+<footer class="site-footer">
+    <p>Sacha Derrieux</p>
+    <ul class="site-footer__liens">
+        <li><a href="https://www.linkedin.com/in/sacha-derrieux-0a31b73b1/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BjY%2BvAKiqTqqM8njb8RGU9g%3D%3D" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="assets/docs/cv.pdf">CV (PDF)</a></li>
+    </ul>
+</footer>
+
+</body>
+</html>

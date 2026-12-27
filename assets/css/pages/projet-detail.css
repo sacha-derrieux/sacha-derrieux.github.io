@@ -1,0 +1,135 @@
+/* ==========================================================
+   projet-detail.css : styles de la page détaillée d'un projet
+   ========================================================== */
+
+.retour {
+    display: inline-block;
+    margin-bottom: var(--espace-l);
+    font-family: var(--police-titres);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* ---------- En-tête du projet ---------- */
+.projet-entete {
+    margin-bottom: var(--espace-l);
+}
+
+.projet-entete h1 {
+    margin-bottom: var(--espace-m);
+}
+
+.projet-entete h1::after {
+    content: "";
+    display: block;
+    width: 80px;
+    height: 3px;
+    margin-top: var(--espace-m);
+    background-color: var(--couleur-rouge);
+}
+
+.projet-entete .badges {
+    margin-bottom: 0;
+}
+
+/* ---------- Sections de contenu ---------- */
+.projet-section {
+    max-width: 75ch;
+    margin-bottom: var(--espace-xl);
+}
+
+.projet-section h2 {
+    padding-left: var(--espace-m);
+    border-left: 3px solid var(--couleur-rouge);
+}
+
+.projet-section p,
+.projet-section li {
+    color: var(--couleur-gris-clair);
+}
+
+/* Difficultés et solutions côte à côte */
+.projet-duo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--espace-l);
+    max-width: none;
+}
+
+.projet-duo__bloc {
+    padding: var(--espace-l);
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+}
+
+.projet-duo__bloc h2 {
+    font-size: 1.2rem;
+}
+
+/* Section pleine largeur (pour la galerie) */
+.projet-section--large {
+    max-width: 75ch
+}
+
+/* ---------- Galerie de captures ---------- */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);   /* 2 captures côte à côte */
+    gap: var(--espace-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.galerie figure {
+    margin: 0;
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+}
+
+.galerie img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+.galerie figcaption {
+    padding: var(--espace-s) var(--espace-m);
+    font-size: 0.85rem;
+    color: var(--couleur-texte-doux);
+}
+
+/* ---------- Précédent / suivant ---------- */
+.projet-nav {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espace-m);
+    padding-top: var(--espace-l);
+    border-top: 1px solid var(--couleur-bordure);
+}
+
+.projet-nav a {
+    font-family: var(--police-titres);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* ---------- Galerie : réglages finaux (doit rester en dernier) ---------- */
+.projet-section.projet-section--large {
+    max-width: none;               /* pleine largeur */
+}
+
+.projet-section--large .galerie {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);   /* 2 captures côte à côte */
+    gap: var(--espace-m);
+}
+
+@media (max-width: 600px) {
+    .projet-section--large .galerie {
+        grid-template-columns: 1fr;
+    }
+}

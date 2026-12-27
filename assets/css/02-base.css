@@ -1,0 +1,83 @@
+/* ==========================================================
+   02-base.css : remise à zéro et styles des balises de base
+   ========================================================== */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    font-family: var(--police-texte);
+    font-size: 1rem;
+    line-height: 1.7;
+}
+
+h1, h2, h3 {
+    font-family: var(--police-titres);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.2;
+    margin: 0 0 var(--espace-m);
+}
+
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); }
+h2 { font-size: clamp(1.4rem, 3vw, 2rem); }
+h3 { font-size: 1.2rem; }
+
+p {
+    margin: 0 0 var(--espace-m);
+}
+
+a {
+    color: var(--couleur-rouge-vif);
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: var(--couleur-dore);
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    padding-left: 1.2rem;
+}
+
+/* Accessibilité : contour visible quand on navigue au clavier */
+:focus-visible {
+    outline: 2px solid var(--couleur-dore);
+    outline-offset: 3px;
+}
+
+/* ---------- Fondu entre les pages ----------
+   Les navigateurs compatibles font un fondu automatique.
+   Les autres l'ignorent : le site fonctionne quand même. */
+@view-transition {
+    navigation: auto;
+}
+
+/* ---------- Respect des préférences utilisateur ----------
+   Si le visiteur a désactivé les animations dans son système,
+   on les coupe. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

@@ -1,0 +1,21 @@
+/* ==========================================================
+   main.css : point d'entrée. Il ne contient AUCUN style,
+   il importe seulement les autres fichiers dans l'ordre.
+   ========================================================== */
+
+/* 0. Polices (doit rester en premier) */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@500;600;700&display=swap");
+
+/* 1. Fondations */
+@import url("01-variables.css");
+@import url("02-base.css");
+@import url("03-layout.css");
+
+/* 2. Composants réutilisables */
+@import url("components/navigation.css");
+@import url("components/boutons.css");
+@import url("components/cartes.css");
+@import url("components/badges.css");
+@import url("components/galons.css");
+@import url("components/separateurs.css");
+@import url("components/frise.css");

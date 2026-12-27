@@ -1,0 +1,98 @@
+/* ==========================================================
+   navigation.css : menu principal (ordinateur + mobile)
+   ========================================================== */
+
+/* ---------- Version ordinateur ---------- */
+.navigation__liste {
+    display: flex;
+    gap: var(--espace-l);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.navigation__lien {
+    display: inline-block;
+    padding: 0.3rem 0;
+    font-family: var(--police-titres);
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--couleur-texte);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.navigation__lien:hover {
+    color: var(--couleur-rouge-vif);
+    border-bottom-color: var(--couleur-rouge-vif);
+}
+
+/* Page active : repérée grâce à aria-current="page" */
+.navigation__lien[aria-current="page"] {
+    color: var(--couleur-rouge-vif);
+    border-bottom-color: var(--couleur-rouge);
+}
+
+/* La case reste dans la page mais invisible (plus fiable que display: none) */
+.navigation__case {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Le bouton est caché sur ordinateur */
+.navigation__burger {
+    display: none;
+}
+
+/* ---------- Version mobile ---------- */
+@media (max-width: 768px) {
+
+    .navigation__burger {
+        display: block;
+        padding: 0.4rem 0.8rem;
+        font-family: var(--police-titres);
+        font-size: 0.9rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--couleur-texte);
+        border: 1px solid var(--couleur-bordure);
+        cursor: pointer;
+        user-select: none;
+    }
+
+    .navigation__liste {
+        display: none;
+        position: absolute;
+        z-index: 200;
+        background-color: #17171B;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        gap: 0;
+        padding: var(--espace-s) var(--espace-l) var(--espace-m);
+        background-color: var(--couleur-surface);
+        border-bottom: 1px solid var(--couleur-bordure);
+    }
+
+    .navigation__liste li {
+        border-bottom: 1px solid var(--couleur-bordure);
+    }
+
+    .navigation__lien {
+        display: block;
+        padding: var(--espace-m) 0;
+    }
+
+    /* Case cochée : on affiche le menu.
+       Deux écritures pour couvrir tous les navigateurs. */
+    .navigation__case:checked ~ .navigation__liste,
+    .navigation:has(.navigation__case:checked) .navigation__liste {
+        display: flex;
+    }
+}

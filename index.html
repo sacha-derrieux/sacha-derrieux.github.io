@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Profil | Sacha Derrieux</title>
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/pages/profil.css">
+</head>
+<body>
+
+<!-- ============ EN-TÊTE (identique sur toutes les pages) ============ -->
+<header class="site-header">
+    <a class="site-header__logo" href="index.html">SD</a>
+
+    <nav class="navigation" aria-label="Navigation principale">
+        <input type="checkbox" id="menu-case" class="navigation__case">
+        <label for="menu-case" class="navigation__burger">Menu</label>
+
+        <ul class="navigation__liste">
+            <li><a class="navigation__lien" href="index.html" aria-current="page">Profil</a></li>
+            <li><a class="navigation__lien" href="formations.html">Formations</a></li>
+            <li><a class="navigation__lien" href="projets.html">Projets</a></li>
+            <li><a class="navigation__lien" href="competences.html">Savoir-faire</a></li>
+        </ul>
+    </nav>
+</header>
+
+<!-- ============ CONTENU PROPRE À LA PAGE ============ -->
+<main class="contenu">
+
+    <!-- ---------- 1. Introduction ---------- -->
+    <section class="intro">
+        <div class="intro__photo">
+            <!-- Si la photo n'existe pas encore, un cadre provisoire s'affiche -->
+            <img src="assets/img/profil/photo.jpeg" alt="Photo de Sacha Derrieux">
+        </div>
+
+        <div class="intro__texte">
+            <p class="intro__etiquette">Portfolio</p>
+            <h1>Sacha Derrieux</h1>
+            <p class="intro__statut">Étudiant en BUT Informatique · IUT Montpellier-Sète</p>
+
+            <!-- À COMPLÉTER : votre accroche en une ou deux phrases -->
+            <p class="intro__accroche"> « Courage et dévouement »</p>
+
+            <div class="intro__boutons">
+                <a class="bouton bouton--principal" href="https://www.linkedin.com/in/sacha-derrieux-0a31b73b1/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BjY%2BvAKiqTqqM8njb8RGU9g%3D%3D"
+                   target="_blank" rel="noopener">LinkedIn</a>
+                <a class="bouton bouton--secondaire" href="assets/docs/cv.pdf"
+                   target="_blank" rel="noopener">Télécharger mon CV</a>
+            </div>
+        </div>
+    </section>
+
+    <hr class="separateur">
+
+    <!-- ---------- 2. À propos + QR code ---------- -->
+    <section class="apropos">
+        <div class="apropos__texte">
+            <h2>À propos de moi</h2>
+
+            <p>Étudiant en deuxième année de BUT Informatique à l'IUT Montpellier-Sète, je suis passionné par le développement informatique et la conception de solutions numériques.</p>
+            <p> Curieux et motivé, j'aime apprendre, relever de nouveaux défis et mettre en pratique mes connaissances à travers des projets concrets.</p>
+            <p> En parallèle de mon parcours informatique, mon expérience dans le domaine du sauvetage et du secourisme m'a permis de développer des qualités essentielles telles que l'esprit d'équipe, la rigueur, le sens des responsabilités et la réactivité. J'accorde une grande importance au travail collectif et à l'entraide.</p>
+            <p>Aujourd'hui, je souhaite continuer à développer mes compétences, enrichir mon expérience et mettre mon engagement au service de projets stimulants.</p>
+
+        </div>
+
+        <aside class="qr">
+            <h3 class="qr__titre">Mon CV</h3>
+
+            <img class="qr__image" src="assets/img/qr/qr-cv.png" alt="QR code vers mon CV">
+
+            <p class="qr__legende">Scannez pour ouvrir mon CV</p>
+        </aside>
+    </section>
+
+    <hr class="separateur">
+
+    <!-- ---------- 3. Formation actuelle + liens ---------- -->
+    <section class="actuel">
+        <h2>Formation actuelle</h2>
+        <p class="actuel__formation">BUT Informatique <span>· IUT Montpellier-Sète</span></p>
+
+        <div class="actuel__liens">
+            <a class="bouton bouton--secondaire" href="formations.html">Mon parcours</a>
+            <a class="bouton bouton--principal" href="projets.html">Mes projets</a>
+            <a class="bouton bouton--secondaire" href="competences.html">Mes savoir-faire</a>
+        </div>
+    </section>
+
+</main>
+
+<!-- ============ PIED DE PAGE (identique sur toutes les pages) ============ -->
+<footer class="site-footer">
+    <p>Sacha Derrieux</p>
+    <ul class="site-footer__liens">
+        <li><a href="https://www.linkedin.com/in/sacha-derrieux-0a31b73b1/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3BjY%2BvAKiqTqqM8njb8RGU9g%3D%3D" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="assets/docs/cv.pdf">CV (PDF)</a></li>
+    </ul>
+</footer>
+
+</body>
+</html>
