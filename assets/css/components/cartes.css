@@ -52,10 +52,10 @@
 
 .carte::before,
 .formation::before {
-    z-index: 0;
     content: "";
     position: absolute;
     inset: 8px;
+    z-index: 0;
     pointer-events: none;
     opacity: 0.45;
     transition: opacity 0.3s ease;
@@ -68,10 +68,6 @@
             linear-gradient(var(--couleur-dore), var(--couleur-dore)) bottom left / 2px 14px no-repeat,
             linear-gradient(var(--couleur-dore), var(--couleur-dore)) bottom right / 14px 2px no-repeat,
             linear-gradient(var(--couleur-dore), var(--couleur-dore)) bottom right / 2px 14px no-repeat;
-}
-
-.carte:hover::before {
-    opacity: 1;
 }
 
 .carte > *,

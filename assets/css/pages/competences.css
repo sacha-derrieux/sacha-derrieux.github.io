@@ -91,6 +91,11 @@
     color: var(--couleur-dore);
 }
 
+/* Pas d'équerres sur les cartes de savoir-être (trop petites) */
+.rubrique .carte::before {
+    display: none;
+}
+
 /* ---------- Apparition douce au défilement ---------- */
 @supports (animation-timeline: view()) {
     .rubrique {
