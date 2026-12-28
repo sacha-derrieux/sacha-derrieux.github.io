@@ -44,3 +44,31 @@
     transform: scale(1.05);
     filter: saturate(1) brightness(1);
 }
+
+/* ---------- Équerres dorées aux quatre coins ---------- */
+.formation {
+    position: relative;
+}
+
+.carte::before,
+.formation::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    pointer-events: none;
+    opacity: 0.45;
+    transition: opacity 0.3s ease;
+    background:
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) top left / 14px 2px no-repeat,
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) top left / 2px 14px no-repeat,
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) top right / 14px 2px no-repeat,
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) top right / 2px 14px no-repeat,
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) bottom left / 14px 2px no-repeat,
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) bottom left / 2px 14px no-repeat,
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) bottom right / 14px 2px no-repeat,
+            linear-gradient(var(--couleur-dore), var(--couleur-dore)) bottom right / 2px 14px no-repeat;
+}
+
+.carte:hover::before {
+    opacity: 1;
+}

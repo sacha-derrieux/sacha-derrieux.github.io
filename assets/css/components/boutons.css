@@ -55,3 +55,52 @@
     border-color: var(--couleur-rouge);
     color: var(--couleur-texte);
 }
+
+/* ---------- Reflet qui traverse les boutons au survol ---------- */
+.bouton {
+    position: relative;
+    overflow: hidden;
+}
+
+.bouton::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(105deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+    transform: skewX(-20deg);
+}
+
+.bouton:hover::after {
+    left: 125%;
+    transition: left 0.6s ease;
+}
+
+/* ---------- Bouton « retour en haut » (créé par main.js) ---------- */
+.haut {
+    position: fixed;
+    right: var(--espace-m);
+    bottom: var(--espace-m);
+    z-index: 150;
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+    color: var(--couleur-texte);
+    background-color: var(--couleur-surface);
+    border: 2px solid var(--couleur-rouge);
+    cursor: pointer;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease, background-color 0.2s ease;
+}
+
+.haut:hover {
+    background-color: var(--couleur-rouge);
+}
+
+.haut--visible {
+    visibility: visible;
+    opacity: 1;
+}

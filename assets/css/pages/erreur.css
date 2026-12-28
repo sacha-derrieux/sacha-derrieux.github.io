@@ -1,0 +1,33 @@
+/* ==========================================================
+   erreur.css : page 404
+   ========================================================== */
+
+.erreur {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.erreur__couronne {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 200px;
+    height: 200px;
+    margin-bottom: var(--espace-l);
+    background: url("../../img/motifs/laurier-couronne.png") center / contain no-repeat;
+}
+
+.erreur__couronne span {
+    font-family: var(--police-titres);
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--couleur-dore);
+}
+
+.erreur p {
+    margin-bottom: var(--espace-l);
+    color: var(--couleur-texte-doux);
+}

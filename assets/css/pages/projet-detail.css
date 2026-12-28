@@ -133,3 +133,27 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* ---------- Agrandissement des captures (lightbox) ---------- */
+.galerie img {
+    cursor: zoom-in;
+}
+
+.lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--espace-m);
+    background-color: rgba(0, 0, 0, 0.92);
+    cursor: zoom-out;
+}
+
+.lightbox img {
+    max-width: 94vw;
+    max-height: 90vh;
+    object-fit: contain;
+    border: 1px solid var(--couleur-bordure);
+}

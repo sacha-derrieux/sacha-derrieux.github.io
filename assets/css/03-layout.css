@@ -42,3 +42,36 @@
     list-style: none;
     padding: 0;
 }
+
+/* ---------- Titre de page avec lauriers ----------
+   Utilisation : <h1 class="titre-page">…</h1> */
+.titre-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espace-m);
+    margin-bottom: var(--espace-xl);
+    text-align: center;
+}
+
+.titre-page::before,
+.titre-page::after {
+    content: "";
+    flex: none;
+    width: 120px;
+    height: 60px;
+    background: url("../img/motifs/laurier-branche.png") center / contain no-repeat;
+}
+
+/* La branche de gauche est le miroir de celle de droite */
+.titre-page::before {
+    transform: scaleX(-1);
+}
+
+@media (max-width: 600px) {
+    .titre-page::before,
+    .titre-page::after {
+        width: 60px;
+        height: 30px;
+    }
+}
