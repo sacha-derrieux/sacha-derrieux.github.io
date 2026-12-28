@@ -52,6 +52,7 @@
 
 .carte::before,
 .formation::before {
+    z-index: 0;
     content: "";
     position: absolute;
     inset: 8px;
@@ -71,4 +72,10 @@
 
 .carte:hover::before {
     opacity: 1;
+}
+
+.carte > *,
+.formation > * {
+    position: relative;
+    z-index: 1;
 }
