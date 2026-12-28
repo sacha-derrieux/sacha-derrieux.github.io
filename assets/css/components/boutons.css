@@ -42,3 +42,16 @@
     background-color: var(--couleur-rouge);
     color: var(--couleur-texte);
 }
+
+/* Discret : contour gris au repos, rouge uniquement au survol */
+.bouton--discret {
+    background-color: transparent;
+    color: var(--couleur-texte);
+    border-color: var(--couleur-bordure);
+}
+
+.bouton--discret:hover {
+    background-color: var(--couleur-rouge);
+    border-color: var(--couleur-rouge);
+    color: var(--couleur-texte);
+}
